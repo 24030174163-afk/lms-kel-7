@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="110" fill="#0f2544"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#f59e0b" stroke-width="10" stroke-opacity="0.4"/>
+  <!-- Topi Toga -->
+  <polygon points="256,120 416,192 256,264 96,192" fill="#f59e0b"/>
+  <path d="M156,226 L156,306 C156,342 356,342 356,306 L356,226 L256,271 Z" fill="#ffffff"/>
+  <line x1="396" y1="200" x2="396" y2="292" stroke="#f59e0b" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="396" cy="298" r="14" fill="#f59e0b"/>
+  <text x="256" y="422" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800">LMS K7</text>
+</svg>

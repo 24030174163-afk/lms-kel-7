@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LMS Kelompok 7 JosJis</title>
+  <meta name="theme-color" content="#0f2544" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LMS Kelompok 7" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -442,6 +450,18 @@
     .color-bar span:nth-child(5) { flex: 1; background: #ab47bc; }
 
     /* TOMBOL UMUM */
+    .btn-install-app {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f2544;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-install-app:hover {
+      background: linear-gradient(135deg, #fbbf24, #b45309);
+      color: #ffffff;
+    }
+
     .btn {
       padding: 8px 16px;
       border-radius: 6px;
@@ -491,6 +511,23 @@
 
     .btn-outline:hover {
       background-color: #eef6ff;
+    }
+
+    .btn-reorder {
+      background-color: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-reorder:hover:not(:disabled) {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
+    .btn-reorder:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .btn-danger {
@@ -569,7 +606,7 @@
       line-height: 1.2;
     }
 
-    /* KARTU BAB HORIZONTAL KLASIK (SESUAI FOTO TERBARU) */
+    /* KARTU BAB HORIZONTAL KLASIK */
     .bab-card {
       background: #ffffff;
       border-radius: 10px;
@@ -636,6 +673,15 @@
 
     .bab-top-tabs span:hover {
       color: var(--primary-blue);
+    }
+
+    .bab-order-pill {
+      background: #e0ecff;
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
     .bab-code-badge {
@@ -868,12 +914,19 @@
 
     .admin-pertemuan-tools {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 16px;
       padding-top: 12px;
       border-top: 1px dashed #cbd5e1;
+    }
+
+    .reorder-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* MODAL */
@@ -1326,6 +1379,43 @@
       <main class="container" id="mainContainer">
         <div class="pertemuan-card" style="text-align:center; color:#64748b;">Memuat data pembelajaran...</div>
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN INSTALL APLIKASI (PWA) -->
+  <div class="modal-overlay" id="installGuideModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📲 Install Aplikasi LMS ke Perangkat</h3>
+        <button class="close-btn" onclick="closeModal('installGuideModal')">&times;</button>
+      </div>
+      <div style="font-size:14px; color:#334155; line-height:1.6;">
+        <p style="margin-bottom:12px;">LMS ini dapat dipasang layaknya aplikasi native tanpa perlu melalui Play Store / App Store:</p>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-bottom:10px;">
+          <strong>🤖 Android (Google Chrome / Edge):</strong>
+          <ol style="padding-left:20px; margin-top:4px;">
+            <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser.</li>
+            <li>Pilih menu <strong>"Install aplikasi"</strong> atau <strong>"Tambahkan ke Layar Utama"</strong>.</li>
+            <li>Konfirmasi <strong>Install</strong>, ikon LMS akan muncul di layar utama HP.</li>
+          </ol>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-bottom:10px;">
+          <strong>🍎 iPhone / iPad (Safari):</strong>
+          <ol style="padding-left:20px; margin-top:4px;">
+            <li>Ketuk ikon <strong>Bagikan (Share ⬆️)</strong> di bilah bawah Safari.</li>
+            <li>Gulir ke bawah dan pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</li>
+            <li>Ketuk <strong>Tambah (Add)</strong> di pojok kanan atas.</li>
+          </ol>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px;">
+          <strong>💻 Laptop / PC (Chrome / Edge):</strong>
+          <ol style="padding-left:20px; margin-top:4px;">
+            <li>Klik ikon <strong>Install (komputer dengan tanda panah)</strong> di sisi kanan bilah alamat URL.</li>
+            <li>Klik <strong>Install</strong> untuk membuka LMS sebagai jendela aplikasi mandiri.</li>
+          </ol>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%; margin-top:14px; justify-content:center;" onclick="closeModal('installGuideModal')">Mengerti</button>
     </div>
   </div>
 
@@ -2074,10 +2164,44 @@
     }
 
     // RENDER HEADER (LOGIN TETAP DI POJOK KANAN ATAS)
+    let deferredInstallPrompt = null;
+    let isAppInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      renderHeader();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      isAppInstalled = true;
+      renderHeader();
+      showToast('🎉 Aplikasi LMS Kelompok 7 berhasil terpasang!');
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          renderHeader();
+        }
+      } else {
+        openModal('installGuideModal');
+      }
+    }
+
     function renderHeader() {
       const container = document.getElementById('headerActions');
+      const installBtnHtml = !isAppInstalled
+        ? `<button type="button" class="btn btn-install-app btn-sm" onclick="triggerInstallApp()" title="Install LMS ke HP / Laptop">📲 Install Aplikasi</button>`
+        : '';
+
       if (!currentUser) {
         container.innerHTML = `
+          ${installBtnHtml}
           <button class="btn btn-primary" onclick="openModal('loginModal')">Masuk Akun</button>
         `;
       } else if (currentUser.role === 'visitor') {
@@ -2085,12 +2209,14 @@
           ? `${currentUser.name} (${currentUser.email})`
           : currentUser.email;
         container.innerHTML = `
+          ${installBtnHtml}
           <span class="badge-user">${escapeHtml(displayLabel)}</span>
           <button class="btn btn-outline btn-sm" onclick="openMonitorModal()">Progres & Skor Saya</button>
           <button class="btn btn-danger btn-sm" onclick="logout()">Keluar</button>
         `;
       } else if (isAdminUser()) {
         container.innerHTML = `
+          ${installBtnHtml}
           <span class="badge-user">Admin</span>
           <button class="btn btn-outline btn-sm" onclick="openMonitorModal()">Rekap Nilai & Pengunjung</button>
           <button class="btn btn-danger btn-sm" onclick="logout()">Keluar</button>
@@ -2098,7 +2224,39 @@
       }
     }
 
-    // RENDER TAMPILAN UTAMA (KARTU STATISTIK + DAFTAR BAB HORIZONTAL SESUAI FOTO)
+    // =========================================================================
+    // FITUR UBAH URUTAN BAB & PERTEMUAN (NAIK / TURUN)
+    // =========================================================================
+    async function moveBabOrder(idx, direction) {
+      if (!isAdminUser()) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= lmsData.length) return;
+
+      const temp = lmsData[idx];
+      lmsData[idx] = lmsData[targetIdx];
+      lmsData[targetIdx] = temp;
+
+      renderMain();
+      await saveData();
+      showToast(`Urutan Bab diperbarui (Posisi #${targetIdx + 1})`);
+    }
+
+    async function movePertemuanOrder(pIdx, direction) {
+      if (!isAdminUser()) return;
+      const list = lmsData[activeBabIndex].pertemuan;
+      const targetIdx = pIdx + direction;
+      if (targetIdx < 0 || targetIdx >= list.length) return;
+
+      const temp = list[pIdx];
+      list[pIdx] = list[targetIdx];
+      list[targetIdx] = temp;
+
+      renderPertemuanView();
+      await saveData();
+      showToast(`Urutan Pertemuan diperbarui (Posisi #${targetIdx + 1})`);
+    }
+
+    // RENDER TAMPILAN UTAMA (KARTU STATISTIK + DAFTAR BAB HORIZONTAL KLASIK)
     function renderMain() {
       const main = document.getElementById('mainContainer');
       const isAdmin = isAdminUser();
@@ -2142,6 +2300,9 @@
         `;
 
         lmsData.forEach((bab, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === lmsData.length - 1;
+
           html += `
             <div class="bab-card">
               <div class="bab-image" onclick="openBab(${idx})">
@@ -2149,6 +2310,7 @@
               </div>
               <div class="bab-content">
                 <div class="bab-top-tabs">
+                  <span class="bab-order-pill">Urutan #${idx + 1}</span>
                   ${bab.code ? `<span class="bab-code-badge">${escapeHtml(bab.code)}</span>` : ''}
                   <span onclick="openBab(${idx})">⚙️ Course (${bab.pertemuan.length} Pertemuan)</span>
                   <span onclick="openMonitorModal()">👥 Peserta Course</span>
@@ -2164,7 +2326,11 @@
                   <span>${escapeHtml(bab.dosen)}</span>
                 </div>
                 ${isAdmin ? `
-                  <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+                  <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <div class="reorder-group">
+                      <button type="button" class="btn btn-reorder btn-sm" ${isFirst ? 'disabled' : ''} onclick="moveBabOrder(${idx}, -1)" title="Geser Bab ke Atas">⬆️ Naik</button>
+                      <button type="button" class="btn btn-reorder btn-sm" ${isLast ? 'disabled' : ''} onclick="moveBabOrder(${idx}, 1)" title="Geser Bab ke Bawah">⬇️ Turun</button>
+                    </div>
                     <button class="btn btn-outline btn-sm" onclick="openEditBabModal(${idx})">Edit Bab</button>
                     <button class="btn btn-danger btn-sm" onclick="deleteBab(${idx})">Hapus Bab</button>
                   </div>
@@ -2218,6 +2384,8 @@
       }
 
       bab.pertemuan.forEach((p, pIdx) => {
+        const isFirstP = pIdx === 0;
+        const isLastP = pIdx === bab.pertemuan.length - 1;
         const isCollapsed = Boolean(collapsedPertemuan[p.id]);
         const indikatorHtml = p.indikator.map(item => `<li>${escapeHtml(item)}</li>`).join('');
         const aktivitasHtml = p.aktivitas.map((akt, aIdx) => {
@@ -2277,9 +2445,16 @@
               <div>${aktivitasHtml}</div>
               ${isAdmin ? `
                 <div class="admin-pertemuan-tools">
-                  <button class="btn btn-outline btn-sm" onclick="openAddAktivitas(${pIdx})">+ Tambah Materi/Tugas/Soal</button>
-                  <button class="btn btn-outline btn-sm" onclick="openEditPertemuan(${pIdx})">Edit Pertemuan</button>
-                  <button class="btn btn-danger btn-sm" onclick="deletePertemuan(${pIdx})">Kurangi / Hapus Pertemuan</button>
+                  <div class="reorder-group">
+                    <span style="font-size:12px; color:#64748b; font-weight:600;">Urutan #${pIdx + 1}:</span>
+                    <button type="button" class="btn btn-reorder btn-sm" ${isFirstP ? 'disabled' : ''} onclick="movePertemuanOrder(${pIdx}, -1)" title="Geser Pertemuan ke Atas">⬆️ Naik</button>
+                    <button type="button" class="btn btn-reorder btn-sm" ${isLastP ? 'disabled' : ''} onclick="movePertemuanOrder(${pIdx}, 1)" title="Geser Pertemuan ke Bawah">⬇️ Turun</button>
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="openAddAktivitas(${pIdx})">+ Tambah Materi/Tugas/Soal</button>
+                    <button class="btn btn-outline btn-sm" onclick="openEditPertemuan(${pIdx})">Edit Pertemuan</button>
+                    <button class="btn btn-danger btn-sm" onclick="deletePertemuan(${pIdx})">Kurangi / Hapus Pertemuan</button>
+                  </div>
                 </div>
               ` : ''}
             </div>
@@ -3281,6 +3456,12 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('active');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration skipped:', err));
+      });
     }
 
     // JALANKAN APLIKASI

@@ -1,0 +1,19 @@
+{
+  "name": "LMS Kelompok 7 JosJis",
+  "short_name": "LMS Kelompok 7",
+  "description": "Portal Pembelajaran Interaktif LMS Kelompok 7 JosJis",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0f2544",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
